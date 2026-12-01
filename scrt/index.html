@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto Fofinho 🎄❄️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #74b9ff, #dff9fb);
+            position: relative;
+        }
+
+        /* --- CENÁRIO DE INVERNO --- */
+        .scenery {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hill-back {
+            position: absolute;
+            bottom: 0;
+            left: -10%;
+            width: 120%;
+            height: 350px;
+            background: #f1f2f6;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-front {
+            position: absolute;
+            bottom: 0;
+            right: -20%;
+            width: 100%;
+            height: 280px;
+            background: #ffffff;
+            border-radius: 60% 40% 0 0;
+            border-top: 5px solid #d2eff1;
+        }
+
+        .ski-track {
+            position: absolute;
+            bottom: 0;
+            right: 15%;
+            width: 180px;
+            height: 280px;
+            background: #dff9fb;
+            transform: rotate(-25deg);
+            border-radius: 20px;
+            opacity: 0.7;
+        }
+
+        .skier-1 {
+            position: absolute;
+            font-size: 22px;
+            animation: ski-down 5s linear infinite;
+        }
+
+        .skier-2 {
+            position: absolute;
+            font-size: 20px;
+            animation: ski-down 7s linear infinite;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes ski-down {
+            0% { top: 30%; right: 45%; transform: scale(0.6) rotate(-20deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { top: 85%; right: 10%; transform: scale(1.1) rotate(-35deg); opacity: 0; }
+        }
+
+        /* ÁRVORES E LUZINHAS */
+        .tree {
+            position: absolute;
+            bottom: -20px;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15));
+        }
+
+        .t-left-1  { left: -20px; font-size: 180px; z-index: 2; }
+        .t-left-2  { left: 60px;  font-size: 150px; z-index: 1; }
+        .t-left-3  { left: 130px; font-size: 190px; z-index: 3; }
+        .t-left-4  { left: 220px; font-size: 160px; z-index: 2; }
+        .t-left-5  { left: 300px; font-size: 175px; z-index: 1; }
+
+        .t-right-1 { right: -20px; font-size: 190px; z-index: 2; }
+        .t-right-2 { right: 80px;  font-size: 160px; z-index: 1; }
+        .t-right-3 { right: 150px; font-size: 185px; z-index: 3; }
+        .t-right-4 { right: 240px; font-size: 150px; z-index: 2; }
+        .t-right-5 { right: 310px; font-size: 170px; z-index: 1; }
+
+        .blink-lights {
+            position: absolute;
+            font-size: 28px;
+            animation: blink 0.8s ease-in-out infinite alternate;
+            z-index: 4;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .l-1 { left: 40px; bottom: 100px; animation-delay: 0.1s; }
+        .l-2 { left: 100px; bottom: 130px; animation-delay: 0.5s; }
+        .l-3 { left: 170px; bottom: 110px; animation-delay: 0.3s; }
+        .l-4 { left: 260px; bottom: 120px; animation-delay: 0.7s; }
+        
+        .l-5 { right: 50px; bottom: 110px; animation-delay: 0.2s; }
+        .l-6 { right: 120px; bottom: 140px; animation-delay: 0.6s; }
+        .l-7 { right: 190px; bottom: 100px; animation-delay: 0.4s; }
+        .l-8 { right: 280px; bottom: 130px; animation-delay: 0.8s; }
+
+        .santa-sleigh {
+            position: absolute;
+            top: 40px;
+            font-size: 40px;
+            animation: fly-santa 16s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes fly-santa {
+            0% { left: -15%; transform: translateY(0px) scaleX(1); }
+            50% { transform: translateY(-25px) scaleX(1); }
+            100% { left: 115%; transform: translateY(0px) scaleX(1); }
+        }
+
+        .cable-line {
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .ski-lift {
+            position: absolute;
+            top: 90px;
+            font-size: 26px;
+            animation: lift-move 12s linear infinite;
+        }
+
+        @keyframes lift-move {
+            0% { left: -10%; }
+            100% { left: 110%; }
+        }
+
+        /* NEVE CAINDO */
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px); opacity: 1; }
+            100% { transform: translateY(105vh); opacity: 0.3; }
+        }
+
+        /* --- CAIXAS DE CONTEÚDO (TELAS) --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 420px;
+            border: 4px dashed #ff7675;
+            z-index: 20;
+            position: relative;
+        }
+
+        h2 {
+            color: #d63031;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #636e72;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 2px solid #fab1a0;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            background: #fffafa;
+        }
+
+        input:focus {
+            border-color: #ff7675;
+        }
+
+        /* SELETOR DE AVATARS */
+        .avatar-selection {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 15px 0;
+        }
+
+        .avatar-option {
+            font-size: 26px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            background: #f1f2f6;
+        }
+
+        .avatar-option:hover {
+            transform: scale(1.15);
+        }
+
+        .avatar-option.selected {
+            border-color: #ff7675;
+            background: #ffeaa7;
+            transform: scale(1.15);
+        }
+
+        button {
+            background-color: #ff7675;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            width: 100%;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 118, 117, 0.4);
+        }
+
+        button:hover {
+            background-color: #d63031;
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            background-color: #74b9ff;
+            box-shadow: 0 4px 10px rgba(116, 185, 255, 0.4);
+        }
+
+        .secondary-btn:hover {
+            background-color: #0984e3;
+        }
+
+        .green-btn {
+            background-color: #55efc4;
+            color: #2d3436;
+            box-shadow: 0 4px 10px rgba(85, 239, 196, 0.4);
+        }
+
+        .green-btn:hover {
+            background-color: #00b894;
+            color: white;
+        }
+
+        .mail-btn {
+            background-color: #fdcb6e;
+            color: #2d3436;
+            box-shadow: 0 4px 10px rgba(253, 203, 110, 0.4);
+        }
+
+        .mail-btn:hover {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #ffeaa7;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar-display {
+            font-size: 32px;
+            background: white;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .user-info-text {
+            text-align: left;
+            font-size: 13px;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        .result-box {
+            background: #e8f4f8;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #0984e3;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        /* LOBBY DE ESPERA DA SALA COM AVATARES */
+        .room-lobby-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 140px;
+            overflow-y: auto;
+            background: #f1f2f6;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .room-avatar-card {
+            background: white;
+            padding: 6px 10px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 75px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 11px;
+            color: #2d3436;
+            font-weight: bold;
+        }
+
+        .room-avatar-card span {
+            font-size: 22px;
+        }
+
+        .secret-result-card {
+            background: #fff3cd;
+            border: 2px dashed #ffeeba;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #856404;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CENÁRIO DE INVERNO -->
+    <div class="scenery">
+        <div class="santa-sleigh">🛷🦌🎅</div>
+        <div class="cable-line"></div>
+        <div class="ski-lift">🚠</div>
+        <div class="hill-back"></div>
+        <div class="hill-front">
+            <div class="ski-track"></div>
+        </div>
+        <div class="skier-1">⛷️</div>
+        <div class="skier-2">🏂</div>
+
+        <div class="tree t-left-1">🎄</div>
+        <div class="tree t-left-2">🌲</div>
+        <div class="tree t-left-3">🎄</div>
+        <div class="tree t-left-4">🌲</div>
+        <div class="tree t-left-5">🎄</div>
+        <div class="blink-lights l-1">💡</div>
+        <div class="blink-lights l-2">💡</div>
+        <div class="blink-lights l-3">💡</div>
+        <div class="blink-lights l-4">💡</div>
+
+        <div class="tree t-right-1">🎄</div>
+        <div class="tree t-right-2">🌲</div>
+        <div class="tree t-right-3">🎄</div>
+        <div class="tree t-right-4">🌲</div>
+        <div class="tree t-right-5">🎄</div>
+        <div class="blink-lights l-5">💡</div>
+        <div class="blink-lights l-6">💡</div>
+        <div class="blink-lights l-7">💡</div>
+        <div class="blink-lights l-8">💡</div>
+    </div>
+
+    <!-- NEVE CAINDO -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- TELA 1: LOGIN -->
+    <div class="card" id="login-screen">
+        <h2>🎅 Amigo Secreto 🎁</h2>
+        <p>Escolha seu avatar e entre na magia de Natal!</p>
+        
+        <div class="avatar-selection">
+            <div class="avatar-option selected" onclick="selecionarAvatar(this, '🎅')">🎅</div>
+            <div class="avatar-option" onclick="selecionarAvatar(this, '🦌')">🦌</div>
+            <div class="avatar-option" onclick="selecionarAvatar(this, '⛄')">⛄</div>
+            <div class="avatar-option" onclick="selecionarAvatar(this, '🐧')">🐧</div>
+            <div class="avatar-option" onclick="selecionarAvatar(this, '🎄')">🎄</div>
+        </div>
+
+        <input type="text" id="username" placeholder="Seu nome fofinho">
+        <input type="password" id="password" placeholder="Sua senha secreta">
+        <button onclick="fazerLogin()">Entrar na Diversão ✨</button>
+    </div>
+
+    <!-- TELA 2: LOBBY PRINCIPAL -->
+    <div class="card hidden" id="lobby-screen">
+        <h2>🎄 Hall Principal 🌟</h2>
+        
+        <div class="user-profile-header">
+            <div class="user-avatar-display" id="lobby-avatar">🎅</div>
+            <div class="user-info-text">
+                <div id="lobby-username">Nome: Carregando...</div>
+                <div id="display-user-id" style="font-size: 11px; color: #d63031;">ID: ...</div>
+            </div>
+        </div>
+
+        <p>O que você deseja fazer hoje?</p>
+        <button class="green-btn" onclick="irParaAdicionarAmigo()">➕ Buscar e Adicionar Amigo</button>
+        <button class="mail-btn" onclick="irParaCorreio()">💌 Correio Mágico (<span id="mail-count">0</span>)</button>
+        <button onclick="irParaCriarSala()">🏰 Criar Nova Sala</button>
+        <button class="secondary-btn" onclick="irParaEntrarSala()">🔍 Entrar em Sala</button>
+    </div>
+
+    <!-- TELA 3: ADICIONAR AMIGO -->
+    <div class="card hidden" id="add-friend-screen">
+        <h2>🔍 Buscar Usuário por ID</h2>
+        <p>Digite o ID único para achar seu amigo:</p>
+        <input type="text" id="search-user-id" placeholder="ID (ex: 58291034)" oninput="buscarUsuarioPorId()">
+        
+        <div class="result-box" id="search-result">
+            Digite um ID para buscar...
+        </div>
+
+        <button class="green-btn" id="send-invite-btn" onclick="enviarConviteAmizade()" disabled>Enviar Convite de Amizade 📨</button>
+        <button class="secondary-btn" onclick="voltarLobby()">Voltar ao Lobby 🔙</button>
+    </div>
+
+    <!-- TELA 4: CORREIO MÁGICO -->
+    <div class="card hidden" id="mail-screen">
+        <h2>💌 Correio Mágico 📬</h2>
+        <p>Suas cartinhas e convites pendentes:</p>
+        
+        <div class="mail-box" id="mail-container" style="max-height: 120px; overflow-y: auto; background: #fff3cd; border: 2px dashed #ffeeba; border-radius: 10px; padding: 8px; margin-bottom: 10px; text-align: left; font-size: 12px;">
+            <div style="text-align: center; color: #888; padding: 15px; font-style: italic;" id="empty-mail-text">
+                Nenhum convite no correio no momento. 📭
+            </div>
+        </div>
+
+        <button class="secondary-btn" onclick="voltarLobby()">Voltar ao Lobby 🔙</button>
+    </div>
+
+    <!-- TELA 5: CRIAR SALA -->
+    <div class="card hidden" id="create-room-screen">
+        <h2>🎁 Criar Sala</h2>
+        <p>Monte seu grupo protegido por senha!</p>
+        <input type="text" id="room-name" placeholder="Nome da Sala (ex: Família 2026)">
+        <input type="password" id="room-pass" placeholder="Senha da Sala">
+        <button onclick="criarSala()">Gerar Sala 🚀</button>
+        <button class="secondary-btn" onclick="voltarLobby()">Voltar ao Lobby 🔙</button>
+    </div>
+
+    <!-- TELA 6: ENTRAR EM SALA -->
+    <div class="card hidden" id="join-room-screen">
+        <h2>🔍 Entrar em Sala</h2>
+        <p>Digite o ID da sala e a senha para entrar!</p>
+        <input type="text" id="search-room-id" placeholder="ID da Sala (ex: 4829)">
+        <input type="password" id="search-room-pass" placeholder="Senha da Sala">
+        <button onclick="entrarSala()">Entrar na Sala 🎿</button>
+        <button class="secondary-btn" onclick="voltarLobby()">Voltar ao Lobby 🔙</button>
+    </div>
+
+    <!-- TELA 7: SALA DE ESPERA (LOBBY DA SALA) -->
+    <div class="card hidden" id="room-lobby-screen">
+        <h2 id="room-title-display">🎄 Sala de Espera</h2>
+        <p id="room-id-display">ID da Sala: ...</p>
+        
+        <p style="font-weight: bold; margin-bottom: 5px;">Participantes na Sala:</p>
+        <div class="room-lobby-box" id="room-participants-container">
+            <!-- Participantes entram aqui dinamicamente -->
+        </div>
+
+        <!-- Área onde aparece o sorteio secreto -->
+        <div id="secret-draw-container"></div>
+
+        <!-- Botão de Sorteio (Aparece apenas para o criador da sala) -->
+        <button class="green-btn hidden" id="btn-start-draw" onclick="realizarSorteio()">🎲 Realizar Sorteio do Amigo Secreto</button>
+        
+        <button class="secondary-btn" onclick="voltarLobby()">Sair da Sala 🔙</button>
+    </div>
+
+    <script>
+        // GERADOR DE NEVE
+        const snowContainer = document.getElementById('snowflakes');
+        for (let i = 0; i < 40; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            snowflake.style.top = `${Math.random() * -100}vh`;
+            const size = Math.random() * 6 + 3;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.animationDuration = `${Math.random() * 5 + 3}s`;
+            snowflake.style.animationDelay = `${Math.random() * 5}s`;
+            snowContainer.appendChild(snowflake);
+        }
+
+        // DADOS DO SISTEMA
+        let usuarioAtual = {
+            nome: "",
+            id: "",
+            avatar: "🎅"
+        };
+        let usuarioEncontrado = null;
+
+        // Banco de dados global de usuários cadastrados
+        const usuariosCadastrados = {
+            "12345678": { nome: "Joãozinho", avatar: "🎅" },
+            "87654321": { nome: "Mariazinha", avatar: "🎄" },
+            "99887766": { nome: "Pedrinho", avatar: "⛄" }
+        };
+
+        // Salas ativas simuladas
+        const salasAtivas = {
+            "4829": {
+                nome: "Família 2026",
+                senha: "123",
+                criadorId: "12345678",
+                participantes: [
+                    { id: "12345678", nome: "Joãozinho", avatar: "🎅" },
+                    { id: "87654321", nome: "Mariazinha", avatar: "🎄" }
+                ],
+                sorteiosFeitos: {} // Guarda quem tirou quem: { idDoUsuario: idDoAmigoSorteado }
+            }
+        };
+
+        let salaAtualId = null;
+
+        function selecionarAvatar(elemento, emoji) {
+            document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
+            elemento.classList.add('selected');
+            usuarioAtual.avatar = emoji;
+        }
+
+        function gerarIdUnico() {
+            return Math.floor(10000000 + Math.random() * 90000000).toString();
+        }
+
+        function fazerLogin() {
+            const nome = document.getElementById('username').value;
+            const senha = document.getElementById('password').value;
+
+            if(nome.trim() === "" || senha.trim() === "") {
+                alert("Por favor, preencha o nome e a senha!");
+                return;
+            }
+
+            usuarioAtual.nome = nome;
+            usuarioAtual.id = gerarIdUnico();
+
+            // Salva o usuário no banco de dados global
+            usuariosCadastrados[usuarioAtual.id] = {
+                nome: usuarioAtual.nome,
+                avatar: usuarioAtual.avatar
+            };
+
+            document.getElementById('lobby-avatar').innerText = usuarioAtual.avatar;
+            document.getElementById('lobby-username').innerText = `Nome: ${usuarioAtual.nome}`;
+            document.getElementById('display-user-id').innerText = `ID: ${usuarioAtual.id}`;
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('lobby-screen').classList.remove('hidden');
+        }
+
+        // NAVEGAÇÃO DE TELAS
+        function irParaAdicionarAmigo() {
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('add-friend-screen').classList.remove('hidden');
+        }
+
+        function irParaCorreio() {
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('mail-screen').classList.remove('hidden');
+        }
+
+        function irParaCriarSala() {
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('create-room-screen').classList.remove('hidden');
+        }
+
+        function irParaEntrarSala() {
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('join-room-screen').classList.remove('hidden');
+        }
+
+        function voltarLobby() {
+            document.getElementById('add-friend-screen').classList.add('hidden');
+            document.getElementById('mail-screen').classList.add('hidden');
+            document.getElementById('create-room-screen').classList.add('hidden');
+            document.getElementById('join-room-screen').classList.add('hidden');
+            document.getElementById('room-lobby-screen').classList.add('hidden');
+            document.getElementById('lobby-screen').classList.remove('hidden');
+        }
+
+        // BUSCAR POR ID CORRIGIDO
+        function buscarUsuarioPorId() {
+            const idDigitado = document.getElementById('search-user-id').value.trim();
+            const resultBox = document.getElementById('search-result');
+            const btnEnviar = document.getElementById('send-invite-btn');
+
+            if(idDigitado === usuarioAtual.id) {
+                resultBox.innerHTML = "❌ Você não pode adicionar a si mesmo!";
+                btnEnviar.disabled = true;
+                usuarioEncontrado = null;
+                return;
+            }
+
+            if(usuariosCadastrados[idDigitado]) {
+                const user = usuariosCadastrados[idDigitado];
+                usuarioEncontrado = user;
+                resultBox.innerHTML = `✨ Usuário encontrado: <b>${user.avatar} ${user.nome}</b>`;
+                btnEnviar.disabled = false;
+            } else {
+                resultBox.innerHTML = "🔍 Nenhum usuário encontrado com este ID.";
+                btnEnviar.disabled = true;
+                usuarioEncontrado = null;
+            }
+        }
+
+        function enviarConviteAmizade() {
+            if(usuarioEncontrado) {
+                alert(`Convite de amizade enviado para ${usuarioEncontrado.nome} com sucesso! 💌`);
+                voltarLobby();
+            }
+        }
+
+        // CRIAR SALA
+        function criarSala() {
+            const nomeSala = document.getElementById('room-name').value;
+            const senhaSala = document.getElementById('room-pass').value;
+
+            if(nomeSala.trim() === "" || senhaSala.trim() === "") {
+                alert("Preencha o nome e a senha da sala!");
+                return;
+            }
+
+            const roomIdUnico = Math.floor(1000 + Math.random() * 9000).toString();
+            
+            salasAtivas[roomIdUnico] = {
+                nome: nomeSala,
+                senha: senhaSala,
+                criadorId: usuarioAtual.id,
+                participantes: [{ id: usuarioAtual.id, nome: usuarioAtual.nome, avatar: usuarioAtual.avatar }],
+                sorteiosFeitos: {}
+            };
+
+            salaAtualId = roomIdUnico;
+            abrirSalaLobby(roomIdUnico);
+        }
+
+        // ENTRAR EM SALA
+        function entrarSala() {
+            const roomId = document.getElementById('search-room-id').value.trim();
+            const roomPass = document.getElementById('search-room-pass').value.trim();
+
+            if(roomId === "" || roomPass === "") {
+                alert("Digite o ID e a senha da sala!");
+                return;
+            }
+
+            if(salasAtivas[roomId]) {
+                const sala = salasAtivas[roomId];
+                if(sala.senha === roomPass) {
+                    // Verifica se já está na sala para não duplicar
+                    const jaEstaNaSala = sala.participantes.some(p => p.id === usuarioAtual.id);
+                    if(!jaEstaNaSala) {
+                        sala.participantes.push({ id: usuarioAtual.id, nome: usuarioAtual.nome, avatar: usuarioAtual.avatar });
+                    }
+                    salaAtualId = roomId;
+                    abrirSalaLobby(roomId);
+                } else {
+                    alert("❌ Senha da sala incorreta!");
+                }
+            } else {
+                alert("🔍 Sala não encontrada com esse ID.");
+            }
+        }
+
+        // EXIBIR O LOBBY DA SALA COM OS AVATARES
+        function abrirSalaLobby(roomId) {
+            const sala = salasAtivas[roomId];
+            document.getElementById('room-title-display').innerText = `🎄 Sala: ${sala.nome}`;
+            document.getElementById('room-id-display').innerText = `ID da Sala: ${roomId}`;
+
+            atualizarParticipantesNaSala(roomId);
+
+            // Se o usuário atual for o criador da sala, mostra o botão de sorteio
+            const btnSortear = document.getElementById('btn-start-draw');
+            if(sala.criadorId === usuarioAtual.id) {
+                btnSortear.classList.remove('hidden');
+            } else {
+                btnSortear.classList.add('hidden');
+            }
+
+            // Verifica se já houve sorteio e mostra o resultado individual para quem estiver logado
+            verificarResultadoIndividual(roomId);
+
+            document.getElementById('create-room-screen').classList.add('hidden');
+            document.getElementById('join-room-screen').classList.add('hidden');
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('room-lobby-screen').classList.remove('hidden');
+        }
+
+        function atualizarParticipantesNaSala(roomId) {
+            const sala = salasAtivas[roomId];
+            const container = document.getElementById('room-participants-container');
+            container.innerHTML = "";
+
+            sala.participantes.forEach(p => {
+                container.innerHTML += `
+                    <div class="room-avatar-card">
+                        <span>${p.avatar}</span>
+                        <p style="margin-top:4px; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:100%; text-align:center;">${p.nome}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // REALIZAR SORTEIO (APENAS CRIADOR)
+        function realizarSorteio() {
+            const sala = salasAtivas[salaAtualId];
+            const participantes = sala.participantes;
+
+            if(participantes.length < 2) {
+                alert("É preciso ter pelo menos 2 participantes na sala para sortear!");
+                return;
+            }
+
+            // Lógica de sorteio secreto (ninguém tira a si mesmo)
+            let embaralhado = [...participantes];
+            let valido = false;
+            let tentativas = 0;
+
+            while(!valido && tentativas < 100) {
+                tentativas++;
+                embaralhado.sort(() => Math.random() - 0.5);
+                valido = true;
+                for(let i = 0; i < participantes.length; i++) {
+                    if(participantes[i].id === embaralhado[i].id) {
+                        valido = false;
+                        break;
+                    }
+                }
+            }
+
+            // Salva os resultados individualmente de forma secreta
+            for(let i = 0; i < participantes.length; i++) {
+                const tirouQuem = embaralhado[(i + 1) % embaralhado.length]; // Garante ciclo perfeito
+                sala.sorteiosFeitos[participantes[i].id] = tirouQuem;
+            }
+
+            alert("🎉 Sorteio realizado com sucesso pelo criador da sala!");
+            verificarResultadoIndividual(salaAtualId);
+        }
+
+        // MOSTRAR APENAS O RESULTADO DA PRÓPRIA PESSOA
+        function verificarResultadoIndividual(roomId) {
+            const sala = salasAtivas[roomId];
+            const container = document.getElementById('secret-draw-container');
+            
+            if(sala.sorteiosFeitos && sala.sorteiosFeitos[usuarioAtual.id]) {
+                const amigoSorteado = sala.sorteiosFeitos[usuarioAtual.id];
+                container.innerHTML = `
+                    <div class="secret-result-card">
+                        🎁 O seu Amigo Secreto é:<br>
+                        <span style="font-size: 20px;">${amigoSorteado.avatar} ${amigoSorteado.nome}</span><br>
+                        <span style="font-size: 11px; color: #666; font-weight: normal;">(Guarde segredo! Ninguém mais sabe quem você tirou.)</span>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `<p style="color: #636e72; font-style: italic; margin-top: 10px;">Aguardando o criador realizar o sorteio... ⏳</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
